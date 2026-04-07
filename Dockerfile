@@ -11,9 +11,9 @@ RUN apt-get update && apt-get install -y \
     apt-get clean
 
 # BWA
-RUN wget -q https://github.com/lh3/bwa/releases/download/v0.7.18/bwa-0.7.18.tar.bz2 && \
-    tar xjf bwa-0.7.18.tar.bz2 && cd bwa-0.7.18 && make -j4 && \
-    cp bwa /usr/local/bin/ && cd .. && rm -rf bwa-0.7.18*
+RUN git clone https://github.com/lh3/bwa.git && \
+    cd bwa && make -j4 && \
+    cp bwa /usr/local/bin/ && cd .. && rm -rf bwa
 
 # htslib + samtools
 RUN wget -q https://github.com/samtools/htslib/releases/download/1.19/htslib-1.19.tar.bz2 && \
