@@ -9,6 +9,7 @@ RUN apt-get update && apt-get install -y \
     r-base r-base-dev libxml2-dev \
     tabix && \
     apt-get clean
+RUN ln -s /usr/bin/python3 /usr/bin/python
 
 # BWA
 RUN git clone https://github.com/lh3/bwa.git && \
