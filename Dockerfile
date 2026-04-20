@@ -33,13 +33,9 @@ RUN wget -q https://github.com/broadinstitute/gatk/releases/download/4.2.6.1/gat
     ln -s /opt/gatk/gatk /usr/local/bin/gatk && \
     rm gatk-4.2.6.1.zip
 
-# SvABA
-RUN git clone --recursive https://github.com/walaj/svaba.git && \
-    cd svaba && git checkout v1.2.0 && git submodule update --init --recursive && \
-    cd SeqLib && ./configure CFLAGS="-fcommon" CXXFLAGS="-fcommon" && make -j4 CFLAGS="-fcommon" CXXFLAGS="-fcommon" && cd .. && \
-    ./configure CFLAGS="-fcommon" CXXFLAGS="-fcommon" && make -j4 CFLAGS="-fcommon" CXXFLAGS="-fcommon" && \
-    cp src/svaba/svaba /usr/local/bin/ && \
-    cd .. && rm -rf svaba
+# SvABA (pre-built v1.2.0)
+COPY svaba_binary /usr/local/bin/svaba
+RUN chmod +x /usr/local/bin/svaba
 
 # HMMcopy utils
 RUN git clone https://github.com/shahcompbio/hmmcopy_utils.git && \
