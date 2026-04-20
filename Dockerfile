@@ -35,10 +35,11 @@ RUN wget -q https://github.com/broadinstitute/gatk/releases/download/4.2.6.1/gat
 
 # SvABA
 RUN git clone --recursive https://github.com/walaj/svaba.git && \
-    cd svaba && mkdir build && cd build && \
-    cmake .. -DHTSLIB_DIR=/usr/local && \
-    make -j4 && cp svaba /usr/local/bin/ && \
-    cd ../.. && rm -rf svaba
+    cd svaba && git checkout v1.2.0 && git submodule update --init --recursive && \
+    cd SeqLib && ./configure && make -j4 && cd .. && \
+    ./configure && make -j4 && \
+    cp src/svaba/svaba /usr/local/bin/ && \
+    cd .. && rm -rf svaba
 
 # HMMcopy utils
 RUN git clone https://github.com/shahcompbio/hmmcopy_utils.git && \
